@@ -17,6 +17,23 @@ setupViewTheme();
 setupBackground();
 setupVisitorCount();
 setupMottoTyping();
+setupJustifiedText();
+
+function setupJustifiedText() {
+    // 專案說明左右對齊：多出的空間平均分到每個字（含英文字母）之間，不會集中成少數幾個大空隙。
+    // 名稱後面的不換行空格改成一般空格（Mistral Small 3.1、Recall 81.7%、mAP50 86.6%），讓長詞組可以換行，
+    // 否則行尾會留下大片空白；數字與單位之間的（5 分鐘、9.72 MB、512 × 512）照舊連在一起。
+    // 瀏覽器不支援 text-justify: inter-character 時維持靠左（CSS 只對 .is-justified 左右對齊）
+    if (!window.CSS?.supports('text-justify', 'inter-character')) return;
+    const looseSpace = /(?<=[A-Za-z])\u00a0|(?<=[0-9%])\u00a0(?=[0-9])/g;
+    for (const paragraph of document.querySelectorAll('.project-card :is(.project-summary, .star-list p)')) {
+        const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            node.data = node.data.replace(looseSpace, ' ');
+        }
+        paragraph.classList.add('is-justified');
+    }
+}
 
 function setupMottoTyping() {
     const motto = document.querySelector('.hero-motto');

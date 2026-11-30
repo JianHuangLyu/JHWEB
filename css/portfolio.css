@@ -763,9 +763,25 @@ main.portfolio-shell > .portfolio-section:first-child {
 }
 
 .portfolio .project-links > a {
+  gap: 0.45rem;
   background-color: var(--button-wash, var(--surface));
   line-height: 1.5;
   text-decoration: none;
+}
+
+/* External Links 的圖示：文件 emoji、YouTube 與 HackMD 的 logo，高度與文字相近 */
+.link-icon {
+  flex: none;
+}
+
+img.link-icon {
+  width: auto;
+  height: 1.05em;
+}
+
+span.link-icon {
+  font-size: 1.05em;
+  line-height: 1;
 }
 
 .project-expression .project-header {
@@ -1215,10 +1231,12 @@ main.portfolio-shell > .portfolio-section:first-child {
 }
 
 /* 專案的文字說明（簡介與各重點段落）左右對齊，每段最後一行仍靠左。
-   手機欄寬只有約 15 個字，英文與數字詞組換不了行時會撐出很大的空隙，所以窄螢幕維持靠左 */
+   scripts.js 放寬名稱後面的不換行空格後才加上 is-justified；inter-character 把多出的空間平均分到每個字之間，
+   各寬度的字距最多只多約 2px。手機一行只有約 10–15 個字，遇到長詞仍會撐開，所以窄螢幕維持靠左 */
 @media (min-width: 576px) {
-  .project-card :is(.project-summary, .star-list p) {
+  .project-card .is-justified {
     text-align: justify;
+    text-justify: inter-character;
   }
 }
 
