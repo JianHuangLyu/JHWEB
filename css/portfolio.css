@@ -428,6 +428,68 @@ main.portfolio-shell {
   max-width: 30rem;
 }
 
+/* 右欄：頭像與下方的格言 */
+.hero-aside {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.25rem, 2.4vw, 1.75rem);
+  min-width: 0;
+}
+
+/* 格言：置中粗體，只在詞組之間換行並平衡各行長度 */
+.hero-motto {
+  max-width: 26rem;
+  margin: 0;
+  color: color-mix(in srgb, var(--ink) 80%, var(--surface));
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  font-weight: 700;
+  line-height: 1.65;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* 打字效果：腳本接手前先隱藏（腳本沒有執行時 1.5 秒後照常顯示）；
+   未打出的字只隱藏不移除，所以換行位置從一開始就是最終的樣子 */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-motto:not(.is-ready) {
+    animation: motto-fallback 0s 1.5s both;
+  }
+}
+
+@keyframes motto-fallback {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+.hero-motto.is-typing .motto-char:not(.is-typed) {
+  visibility: hidden;
+}
+
+.motto-char.is-caret {
+  position: relative;
+}
+
+.motto-char.is-caret::after {
+  content: "";
+  position: absolute;
+  top: 0.1em;
+  bottom: 0.05em;
+  left: 100%;
+  width: 2px;
+  margin-left: 2px;
+  background: currentColor;
+}
+
+.hero-motto.is-done .motto-char.is-caret::after {
+  animation: motto-caret 1s steps(1) infinite;
+}
+
+@keyframes motto-caret {
+  50% { opacity: 0; }
+}
+
 .hero-name {
   margin: 0 0 0.55rem;
   font-size: 0.9rem;
@@ -442,19 +504,6 @@ main.portfolio-shell {
   font-weight: 800;
   letter-spacing: 0.04em;
   line-height: 1.08;
-}
-
-/* 格言：姓名下方的個人標語，只在詞組之間換行並平衡各行長度 */
-.hero-motto {
-  margin: 0 0 1.1rem;
-  padding-left: 0.85rem;
-  border-left: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
-  color: color-mix(in srgb, var(--ink) 74%, var(--surface));
-  font-size: clamp(0.98rem, 1.25vw, 1.06rem);
-  line-height: 1.6;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
 }
 
 .hero-focus {

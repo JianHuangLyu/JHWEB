@@ -16,6 +16,89 @@ if (sidebarToggle && sidebar && pageContent && scrim && sidebarLinks.length) {
 setupViewTheme();
 setupBackground();
 setupVisitorCount();
+setupMottoTyping();
+
+function setupMottoTyping() {
+    const motto = document.querySelector('.hero-motto');
+    if (!motto) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches || !('IntersectionObserver' in window)) {
+        motto.classList.add('is-ready');
+        return;
+    }
+
+    // 螢幕報讀器直接讀完整句子；畫面上的文字逐字包成 span，未打出的字只隱藏，換行位置不會跳動
+    const spoken = document.createElement('span');
+    spoken.className = 'visually-hidden';
+    spoken.textContent = motto.textContent;
+    const visual = document.createElement('span');
+    visual.setAttribute('aria-hidden', 'true');
+    visual.append(...motto.childNodes);
+    const walker = document.createTreeWalker(visual, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+    const chars = [];
+    for (const node of textNodes) {
+        node.replaceWith(...Array.from(node.data, char => {
+            const span = document.createElement('span');
+            span.className = 'motto-char';
+            span.textContent = char;
+            chars.push(span);
+            return span;
+        }));
+    }
+    motto.replaceChildren(spoken, visual);
+    motto.classList.add('is-ready', 'is-typing');
+
+    // 每個字出現的時間：中文較慢、英文較快，逗號後停頓，結尾的「...」一點一點出現
+    const pauseAfter = char => (char === '，' ? 340 : char === '.' ? 260 : /[ -~]/.test(char) ? 45 : 85);
+    const times = [];
+    let at = 250;
+    for (const span of chars) {
+        times.push(at);
+        at += pauseAfter(span.textContent);
+    }
+
+    let shown = 0;
+    let elapsed = 0;
+    let last = 0;
+    let done = false;
+    function reveal(count) {
+        for (; shown < count; shown++) {
+            chars[shown - 1]?.classList.remove('is-caret');
+            chars[shown].classList.add('is-typed', 'is-caret');
+        }
+        if (done || shown < chars.length) return;
+        done = true;
+        motto.classList.replace('is-typing', 'is-done');
+        // 打完後游標再閃幾下就收起來，避免一直干擾閱讀
+        setTimeout(() => chars.at(-1).classList.remove('is-caret'), 3000);
+    }
+    function tick(now) {
+        // 分頁切到背景時動畫暫停，回來後從原處繼續，不會一次跳完
+        elapsed += last ? Math.min(now - last, 100) : 0;
+        last = now;
+        let count = shown;
+        while (count < chars.length && times[count] <= elapsed) count++;
+        reveal(count);
+        if (!done) requestAnimationFrame(tick);
+    }
+
+    // 格言進入畫面才開始打字（手機要捲到頭像下方才看得到）
+    const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    observer.observe(motto);
+    // 途中改成「減少動態效果」：直接顯示全文，也不留閃爍的游標
+    motion.addEventListener('change', () => {
+        if (!motion.matches || done) return;
+        observer.disconnect();
+        reveal(chars.length);
+        chars.at(-1).classList.remove('is-caret');
+    });
+}
 
 function setupVisitorCount() {
     const footer = document.querySelector('.visitor-count[data-counter]');
