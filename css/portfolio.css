@@ -467,22 +467,35 @@ main.portfolio-shell {
   visibility: hidden;
 }
 
-.motto-char.is-caret {
+/* 游標：跟在最後一個字後面；全部刪完時停在句首（第一個字還隱藏著，所以游標要另外設為可見） */
+.motto-char:is(.is-caret, .is-caret-start) {
   position: relative;
 }
 
-.motto-char.is-caret::after {
+.motto-char.is-caret::after,
+.motto-char.is-caret-start::before {
   content: "";
   position: absolute;
   top: 0.1em;
   bottom: 0.05em;
-  left: 100%;
   width: 2px;
-  margin-left: 2px;
   background: currentColor;
+  visibility: visible;
 }
 
-.hero-motto.is-done .motto-char.is-caret::after {
+.motto-char.is-caret::after {
+  left: 100%;
+  margin-left: 2px;
+}
+
+.motto-char.is-caret-start::before {
+  right: 100%;
+  margin-right: 2px;
+}
+
+/* 停頓與完整停留時游標閃爍，打字與刪除時恆亮 */
+.hero-motto.is-idle .motto-char.is-caret::after,
+.hero-motto.is-idle .motto-char.is-caret-start::before {
   animation: motto-caret 1s steps(1) infinite;
 }
 

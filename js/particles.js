@@ -41,6 +41,8 @@
     const TOTAL_WEIGHT = KINDS.reduce((sum, kind) => sum + kind.weight, 0);
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // 不在每一幀讀 motion.matches：Chrome 讀取時會先更新狀態，之後就不會再送出 change 事件
+    let reduced = motion.matches;
     const pointer = { x: 0, y: 0, active: false, strength: 0 };
     const buckets = Array.from({ length: ALPHA_STEPS }, () => []);
     const field = [];
@@ -54,7 +56,7 @@
     let reportedError = false;
 
     const isShown = () => !scene.hidden && !backdrop.hidden;
-    const isAnimated = () => isShown() && !document.hidden && !motion.matches;
+    const isAnimated = () => isShown() && !document.hidden && !reduced;
 
     function pickKind() {
         let roll = Math.random() * TOTAL_WEIGHT;
@@ -321,7 +323,7 @@
             return;
         }
         stop();
-        if (motion.matches) drawStatic();
+        if (reduced) drawStatic();
     }
 
     function setPointer(x, y) {
@@ -376,10 +378,13 @@
     // 切換玄素／霧藍時即時更新顏色（動畫中下一幀就會套用，靜態時立即重畫）
     new MutationObserver(() => {
         readColors();
-        if (isShown() && motion.matches) drawStatic();
+        if (isShown() && reduced) drawStatic();
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-view-theme'] });
     document.addEventListener('visibilitychange', sync);
-    motion.addEventListener('change', sync);
+    motion.addEventListener('change', event => {
+        reduced = event.matches;
+        sync();
+    });
     // 離開頁面時停止；按「上一頁」從瀏覽器快取還原時重新量尺寸、讀顏色並恢復動畫
     window.addEventListener('pagehide', () => {
         releasePointer();

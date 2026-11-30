@@ -52,51 +52,94 @@ function setupMottoTyping() {
 
     // 每個字出現的時間：中文較慢、英文較快，逗號後停頓，結尾的「...」一點一點出現
     const pauseAfter = char => (char === '，' ? 340 : char === '.' ? 260 : /[ -~]/.test(char) ? 45 : 85);
-    const times = [];
-    let at = 250;
+    const typeAt = [];
+    let at = 0;
     for (const span of chars) {
-        times.push(at);
+        typeAt.push(at);
         at += pauseAfter(span.textContent);
     }
+    const typed = typeAt.at(-1);
+    // 一輪：停頓 → 逐字打出 → 完整停留 5–10 秒 → 倒著快速刪除 → 下一輪
+    const WAIT = 800;
+    const ERASE_STEP = 28;
+    const erased = chars.length * ERASE_STEP;
+    let phase = 'wait';
+    let clock = WAIT - 250; // 第一次只等 0.25 秒就開始打字
+    let hold = 0;
 
+    function advance(dt) {
+        clock += dt;
+        if (phase === 'wait' && clock >= WAIT) { clock -= WAIT; phase = 'type'; }
+        if (phase === 'type' && clock >= typed) { clock -= typed; phase = 'hold'; hold = 5000 + Math.random() * 5000; }
+        if (phase === 'hold' && clock >= hold) { clock -= hold; phase = 'erase'; }
+        if (phase === 'erase' && clock >= erased) { clock -= erased; phase = 'wait'; }
+    }
+    function visibleCount() {
+        if (phase === 'wait') return 0;
+        if (phase === 'hold') return chars.length;
+        if (phase === 'erase') return chars.length - Math.floor(clock / ERASE_STEP);
+        let count = 0;
+        while (count < chars.length && typeAt[count] <= clock) count++;
+        return count;
+    }
+
+    // 游標跟在最後一個字後面；全部刪完時停在句首。停頓與停留時閃爍，打字與刪除時恆亮
     let shown = 0;
-    let elapsed = 0;
-    let last = 0;
-    let done = false;
-    function reveal(count) {
-        for (; shown < count; shown++) {
-            chars[shown - 1]?.classList.remove('is-caret');
-            chars[shown].classList.add('is-typed', 'is-caret');
+    let caret = null;
+    function render(count, idle) {
+        while (shown < count) chars[shown++].classList.add('is-typed');
+        while (shown > count) chars[--shown].classList.remove('is-typed');
+        const holder = count ? chars[count - 1] : chars[0];
+        const kind = count ? 'is-caret' : 'is-caret-start';
+        if (caret !== holder || !holder.classList.contains(kind)) {
+            caret?.classList.remove('is-caret', 'is-caret-start');
+            holder.classList.add(kind);
+            caret = holder;
         }
-        if (done || shown < chars.length) return;
-        done = true;
-        motto.classList.replace('is-typing', 'is-done');
-        // 打完後游標再閃幾下就收起來，避免一直干擾閱讀
-        setTimeout(() => chars.at(-1).classList.remove('is-caret'), 3000);
-    }
-    function tick(now) {
-        // 分頁切到背景時動畫暫停，回來後從原處繼續，不會一次跳完
-        elapsed += last ? Math.min(now - last, 100) : 0;
-        last = now;
-        let count = shown;
-        while (count < chars.length && times[count] <= elapsed) count++;
-        reveal(count);
-        if (!done) requestAnimationFrame(tick);
+        motto.classList.toggle('is-idle', idle);
     }
 
-    // 格言進入畫面才開始打字（手機要捲到頭像下方才看得到）
-    const observer = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        observer.disconnect();
+    // 只在格言出現在畫面上時播放；分頁切到背景時瀏覽器也會暫停，回來後從原處繼續，不會一次跳完
+    let started = false;
+    let onScreen = false;
+    let running = false;
+    let last = 0;
+    // 不在每一幀讀 motion.matches：Chrome 讀取時會先更新狀態，之後就不會再送出 change 事件
+    let reduced = false;
+    function tick(now) {
+        if (!onScreen || reduced) {
+            running = false;
+            return;
+        }
+        advance(last ? Math.min(now - last, 100) : 0);
+        last = now;
+        render(visibleCount(), phase === 'wait' || phase === 'hold');
         requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
-    observer.observe(motto);
-    // 途中改成「減少動態效果」：直接顯示全文，也不留閃爍的游標
-    motion.addEventListener('change', () => {
-        if (!motion.matches || done) return;
-        observer.disconnect();
-        reveal(chars.length);
-        chars.at(-1).classList.remove('is-caret');
+    }
+    function play() {
+        if (running || !onScreen || reduced) return;
+        running = true;
+        last = 0;
+        requestAnimationFrame(tick);
+    }
+
+    // 第一次要格言大半進入畫面才開始打字（手機要捲到頭像下方才看得到），之後只要還看得到就繼續播放
+    new IntersectionObserver(([entry]) => {
+        if (!started && entry.intersectionRatio < 0.6) return;
+        started = true;
+        onScreen = entry.isIntersecting;
+        play();
+    }, { threshold: [0, 0.6] }).observe(motto);
+    // 途中改成「減少動態效果」：直接顯示全文，也不留閃爍的游標；改回來則繼續播放
+    motion.addEventListener('change', event => {
+        reduced = event.matches;
+        if (!reduced) {
+            play();
+            return;
+        }
+        render(chars.length, false);
+        caret?.classList.remove('is-caret', 'is-caret-start');
+        caret = null;
     });
 }
 
