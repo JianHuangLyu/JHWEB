@@ -444,6 +444,19 @@ main.portfolio-shell {
   line-height: 1.08;
 }
 
+/* 格言：姓名下方的個人標語，只在詞組之間換行並平衡各行長度 */
+.hero-motto {
+  margin: 0 0 1.1rem;
+  padding-left: 0.85rem;
+  border-left: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: color-mix(in srgb, var(--ink) 74%, var(--surface));
+  font-size: clamp(0.98rem, 1.25vw, 1.06rem);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
 .hero-focus {
   margin-bottom: 0.65rem;
   color: var(--ink);
