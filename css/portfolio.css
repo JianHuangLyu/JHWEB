@@ -1214,6 +1214,14 @@ main.portfolio-shell > .portfolio-section:first-child {
   margin: 0;
 }
 
+/* 專案的文字說明（簡介與各重點段落）左右對齊，每段最後一行仍靠左。
+   手機欄寬只有約 15 個字，英文與數字詞組換不了行時會撐出很大的空隙，所以窄螢幕維持靠左 */
+@media (min-width: 576px) {
+  .project-card :is(.project-summary, .star-list p) {
+    text-align: justify;
+  }
+}
+
 .star-list p + p {
   margin-top: 0.35rem;
 }
