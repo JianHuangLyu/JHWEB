@@ -620,10 +620,10 @@ main.portfolio-shell > .portfolio-section:first-child {
   border-top-color: color-mix(in srgb, var(--accent) 62%, var(--line));
 }
 
-/* 專案卡片之間：手機約 30px，電腦 40px */
+/* 專案卡片之間：手機 40px，電腦 60px */
 .project-list {
   display: grid;
-  gap: clamp(1.9rem, 3vw, 2.5rem);
+  gap: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
 .projects-section > .project-list {
