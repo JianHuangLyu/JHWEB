@@ -6,19 +6,28 @@
 
 ## Tech Stack
 
-| 類別 | 技術 | 用途 |
-|---|---|---|
-| 前端 | HTML、CSS、JavaScript | 原生撰寫，不使用前端框架 |
-| | Bootstrap 5.2.3、Start Bootstrap SB Admin 7.0.7 | 導覽列、側欄與基本元件 |
-| | Canvas 2D | 粒子背景動畫 |
-| | IntersectionObserver、matchMedia、localStorage、`<dialog>` | 畫面外暫停動畫、減少動態效果、記住配色與背景選擇、圖片檢視視窗 |
-| 後端 | Cloudflare Workers（JavaScript） | 訪客計數 API：`POST /hit` 計數、`GET /stats` 讀取 |
-| 資料庫 | Cloudflare D1（SQLite） | `daily_visits` 資料表，每天一列記錄造訪人次 |
-| 基礎設施 | GitHub Pages | 靜態網站託管，推送到 `main` 後自動部署 |
-| | Cloudflare | 執行訪客計數 Worker |
-| | Wrangler 4.158.0 | 部署 Worker 的命令列工具 |
-| | GoatCounter | 流量統計 |
-| | Git、GitHub | 版本控制 |
+<table>
+  <thead>
+    <tr><th>類別</th><th>技術</th><th>用途</th></tr>
+  </thead>
+  <tbody>
+    <tr><td rowspan="8" align="center"><b>前端</b></td><td>HTML、CSS、JavaScript</td><td>原生撰寫，不使用前端框架</td></tr>
+    <tr><td>Bootstrap 5.2.3</td><td>基本元件與格線</td></tr>
+    <tr><td>Start Bootstrap SB Admin 7.0.7</td><td>上方導覽列與側欄版面</td></tr>
+    <tr><td>Canvas 2D</td><td>粒子背景動畫</td></tr>
+    <tr><td>IntersectionObserver</td><td>格言離開畫面時暫停打字效果</td></tr>
+    <tr><td>matchMedia</td><td>依系統的「減少動態效果」設定停用動畫</td></tr>
+    <tr><td>localStorage</td><td>記住配色、背景選擇與當天是否已計數</td></tr>
+    <tr><td><code>&lt;dialog&gt;</code></td><td>圖片檢視視窗</td></tr>
+    <tr><td align="center"><b>後端</b></td><td>Cloudflare Workers（JavaScript）</td><td>訪客計數 API：<code>POST /hit</code> 計數、<code>GET /stats</code> 讀取</td></tr>
+    <tr><td align="center"><b>資料庫</b></td><td>Cloudflare D1（SQLite）</td><td><code>daily_visits</code> 資料表，每天一列記錄造訪人次</td></tr>
+    <tr><td rowspan="5" align="center"><b>基礎設施</b></td><td>GitHub Pages</td><td>靜態網站託管，推送到 <code>main</code> 後自動部署</td></tr>
+    <tr><td>Cloudflare</td><td>執行訪客計數 Worker</td></tr>
+    <tr><td>Wrangler 4.158.0</td><td>部署 Worker 的命令列工具</td></tr>
+    <tr><td>GoatCounter</td><td>流量統計</td></tr>
+    <tr><td>Git、GitHub</td><td>版本控制</td></tr>
+  </tbody>
+</table>
 
 <br>
 
