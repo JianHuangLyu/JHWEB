@@ -1230,6 +1230,13 @@ span.link-icon {
   margin: 0;
 }
 
+/* 專案說明與學經歷段落的最後一行不只剩一個字：瀏覽器會把前一行的最後一個字一起帶下來，
+   例如「報告」「系統」整組換行。不需要在 HTML 包 text-nowrap，從設計器改文字後也照樣有效 */
+.project-card :is(.project-summary, .star-list p),
+.timeline :is(li > p:not(.timeline-date), .timeline-points li) {
+  text-wrap: pretty;
+}
+
 /* 首頁簡介與專案的文字說明（簡介與各重點段落）左右對齊，每段最後一行仍靠左。
    scripts.js 放寬名稱後面的不換行空格後才加上 is-justified；inter-character 把多出的空間平均分到每個字之間，
    各寬度的字距最多只多約 2px。手機一行只有約 10–15 個字，遇到長詞仍會撐開，所以窄螢幕維持靠左 */
