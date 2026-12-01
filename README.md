@@ -1,8 +1,4 @@
-# 呂建篁的個人作品集網站
-
-介紹我在電腦視覺、多模態 AI 與醫學影像分割方面的專案與經歷。
-
-網站：<https://jianhuanglyu.github.io/JHWEB/>
+# 網站
 
 網站本身是純靜態頁面，放在 GitHub Pages 上；頁尾的訪客人數由另外部署的 Cloudflare Worker 提供。
 
@@ -44,10 +40,10 @@ GitHub、LinkedIn、HackMD 與 YouTube 的標誌是各公司的商標，這裡�
 
 | 平台 | 內容 |
 |---|---|
-| [GitHub](https://github.com/JianHuangLyu) | 個人頁面、專案原始碼與說明 |
-| [LinkedIn](https://www.linkedin.com/in/jianhuanglyu) | 個人檔案 |
-| [HackMD](https://hackmd.io/@abcd09500) | 技術筆記、Docker 部署文件 |
-| [YouTube](https://www.youtube.com/@nullspace123) | 頻道與專案 Demo 影片 |
+| [GitHub](https://github.com) | 個人頁面、專案原始碼與說明 |
+| [LinkedIn](https://www.linkedin.com) | 個人檔案 |
+| [HackMD](https://hackmd.io) | 技術筆記、Docker 部署文件 |
+| [YouTube](https://www.youtube.com) | 頻道與專案 Demo 影片 |
 | Google 雲端硬碟 | 履歷 |
 | Google 簡報 | 專案簡報 |
 | Gmail | 點 Email 地址時直接開啟寫信畫面 |
