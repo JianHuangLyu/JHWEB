@@ -214,6 +214,7 @@
 }
 
 .portfolio :is(.btn-header, .project-links > a) {
+  gap: 0.45rem;
   padding-inline: 0.85rem;
   border: 1px solid var(--line);
   background: var(--button-wash, var(--wash));
@@ -763,13 +764,12 @@ main.portfolio-shell > .portfolio-section:first-child {
 }
 
 .portfolio .project-links > a {
-  gap: 0.45rem;
   background-color: var(--button-wash, var(--surface));
   line-height: 1.5;
   text-decoration: none;
 }
 
-/* External Links 的圖示：文件 emoji、YouTube 與 HackMD 的 logo，高度與文字相近 */
+/* 右上角按鈕與 External Links 的圖示：GitHub、LinkedIn、HackMD、YouTube 的 logo 與文件 emoji，高度與文字相近 */
 .link-icon {
   flex: none;
 }
@@ -1536,6 +1536,27 @@ span.link-icon {
 }
 
 @media (max-width: 575.98px) {
+  /* 右上角按鈕只顯示圖示，名稱改成只給螢幕閱讀器，讓左側的姓名有足夠空間 */
+  .portfolio .btn-header .btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .portfolio .btn-header:has(> .btn-label) {
+    min-width: 2.75rem;
+  }
+
+  .portfolio .btn-header .link-icon {
+    height: 1.3em;
+  }
+
   /* 手機改為分類在上、標籤在下，讓標籤用滿整個寬度 */
   .skills-table,
   .skills-table :is(tbody, tr, th, td) {
