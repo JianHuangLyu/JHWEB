@@ -1526,17 +1526,7 @@ span.link-icon {
 }
 
 @media (max-width: 767.98px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-portrait {
-    width: min(100%, 19rem);
-  }
-}
-
-@media (max-width: 575.98px) {
-  /* 右上角按鈕只顯示圖示，名稱改成只給螢幕閱讀器，讓左側的姓名有足夠空間 */
+  /* 右上角按鈕只顯示圖示，名稱改成只給螢幕閱讀器，讓左側的姓名有足夠空間（帶文字的四個按鈕要約 690px 以上才放得下） */
   .portfolio .btn-header .btn-label {
     position: absolute;
     width: 1px;
@@ -1557,6 +1547,16 @@ span.link-icon {
     height: 1.3em;
   }
 
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-portrait {
+    width: min(100%, 19rem);
+  }
+}
+
+@media (max-width: 575.98px) {
   /* 手機改為分類在上、標籤在下，讓標籤用滿整個寬度 */
   .skills-table,
   .skills-table :is(tbody, tr, th, td) {
