@@ -4,7 +4,7 @@
 
 <br>
 
-## 技術棧
+## Tech Stack
 
 | 類別 | 技術 | 用途 |
 |---|---|---|
@@ -28,10 +28,10 @@
 
 | 資源 | 用途 | 相關檔案 |
 |---|---|---|
-| [GitHub Pages](https://pages.github.com/) | 託管整個網站 | 整個 repo |
-| [Cloudflare Workers](https://workers.cloudflare.com/) | 頁尾「今日訪客／累計」的 API | `visitor-counter/src/index.js` |
-| [Cloudflare D1](https://developers.cloudflare.com/d1/) | 儲存每天的造訪人次 | `visitor-counter/schema.sql` |
-| [GoatCounter](https://www.goatcounter.com/) | 流量統計後台 | `index.html` 載入的 `count.js` |
+| GitHub Pages| 託管整個網站 | 整個 repo |
+| Cloudflare Workers | 頁尾「今日訪客／累計」的 API | `visitor-counter/src/index.js` |
+| Cloudflare D1 | 儲存每天的造訪人次 | `visitor-counter/schema.sql` |
+| GoatCounter | 流量統計後台 | `index.html` 載入的 `count.js` |
 
 <br>
 
