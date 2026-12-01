@@ -1230,11 +1230,11 @@ span.link-icon {
   margin: 0;
 }
 
-/* 專案的文字說明（簡介與各重點段落）左右對齊，每段最後一行仍靠左。
+/* 首頁簡介與專案的文字說明（簡介與各重點段落）左右對齊，每段最後一行仍靠左。
    scripts.js 放寬名稱後面的不換行空格後才加上 is-justified；inter-character 把多出的空間平均分到每個字之間，
    各寬度的字距最多只多約 2px。手機一行只有約 10–15 個字，遇到長詞仍會撐開，所以窄螢幕維持靠左 */
 @media (min-width: 576px) {
-  .project-card .is-justified {
+  .is-justified {
     text-align: justify;
     text-justify: inter-character;
   }
