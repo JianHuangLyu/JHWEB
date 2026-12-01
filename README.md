@@ -22,59 +22,6 @@
 
 <br>
 
-## 使用的外部資源
-
-### 網站架設與服務
-
-| 資源 | 用途 | 相關檔案 |
-|---|---|---|
-| GitHub Pages| 託管整個網站 | 整個 repo |
-| Cloudflare Workers | 頁尾「今日訪客／累計」的 API | `visitor-counter/src/index.js` |
-| Cloudflare D1 | 儲存每天的造訪人次 | `visitor-counter/schema.sql` |
-| GoatCounter | 流量統計後台 | `index.html` 載入的 `count.js` |
-
-<br>
-
-### 模板與函式庫
-其餘的樣式、粒子背景、格言打字效果與圖片檢視器都是自行撰寫，沒有使用其他外部函式庫
-
-| 資源 | 版本 | 授權 | 用途 |
-|---|---|---|---|
-| Start Bootstrap - SB Admin | 7.0.7 | MIT | 版面基礎：上方導覽列與側欄 |
-| Bootstrap | 5.2.3 | MIT | 隨模板打包在 `css/styles.css` |
-
-<br>
-
-### 圖示
-
-GitHub、LinkedIn、HackMD 與 YouTube 的標誌是各公司的商標，這裡只用來標示連到該服務的連結範例
-
-| 圖示 | 來源 | 用在 |
-|---|---|---|
-| GitHub、LinkedIn | 官方標誌，向量圖形參考 [Simple Icons](https://simpleicons.org/) | 右上角按鈕 |
-| HackMD | HackMD 官方網站圖示 | 右上角按鈕、專案的 Docker 文件連結 |
-| YouTube | 依 YouTube 標誌繪製 | 右上角按鈕、專案的 Demo 影片連結 |
-| 投影幕 | 自行繪製 | 專案簡報連結 |
-| 📄 | 系統內建 emoji | 專案說明連結 |
-
-<br>
-
-### 網站連結到的外部平台
-
-這些平台只在點擊連結時才會開啟，載入網頁時不會連線過去，以下為範例連結
-
-| 平台 | 內容 |
-|---|---|
-| [GitHub](https://github.com) | 個人頁面、專案原始碼與說明 |
-| [LinkedIn](https://www.linkedin.com) | 個人檔案 |
-| [HackMD](https://hackmd.io) | 技術筆記、Docker 部署文件 |
-| [YouTube](https://www.youtube.com) | 頻道與專案 Demo 影片 |
-| Google 雲端硬碟 | 履歷 |
-| Google 簡報 | 專案簡報 |
-| Gmail | 點 Email 地址時直接開啟寫信畫面 |
-
-<br>
-
 ## 隱私
 
 - 訪客計數器只記錄每天的總人次，不儲存 IP、cookie 或任何能辨識訪客的資料。只有從本網站送出、看起來不像機器人的請求才會計數。
