@@ -15,14 +15,17 @@
 | [Cloudflare D1](https://developers.cloudflare.com/d1/) | 儲存每天的造訪人次 | `visitor-counter/schema.sql` |
 | [GoatCounter](https://www.goatcounter.com/) | 流量統計後台 | `index.html` 載入的 `count.js` |
 
+<br>
+
 ### 模板與函式庫
+其餘的樣式、粒子背景、格言打字效果與圖片檢視器都是自行撰寫，沒有使用其他外部函式庫
 
 | 資源 | 版本 | 授權 | 用途 |
 |---|---|---|---|
 | [Start Bootstrap - SB Admin](https://startbootstrap.com/template/sb-admin) | 7.0.7 | MIT | 版面基礎：上方導覽列與側欄 |
 | [Bootstrap](https://getbootstrap.com/) | 5.2.3 | MIT | 隨模板打包在 `css/styles.css` |
 
-其餘的樣式、粒子背景、格言打字效果與圖片檢視器都是自行撰寫的，沒有使用其他外部函式庫。
+<br>
 
 ### 圖示
 
@@ -36,7 +39,7 @@ GitHub、LinkedIn、HackMD 與 YouTube 的標誌是各公司的商標，這裡�
 | 投影幕 | 自行繪製 | 專案簡報連結 |
 | 📄 | 系統內建 emoji | 專案說明連結 |
 
-
+<br>
 
 ### 網站連結到的外部平台
 
@@ -51,6 +54,8 @@ GitHub、LinkedIn、HackMD 與 YouTube 的標誌是各公司的商標，這裡�
 | Google 雲端硬碟 | 履歷 |
 | Google 簡報 | 專案簡報 |
 | Gmail | 點 Email 地址時直接開啟寫信畫面 |
+
+<br>
 
 ## 隱私
 
