@@ -4,6 +4,24 @@
 
 <br>
 
+## 技術棧
+
+| 類別 | 技術 | 用途 |
+|---|---|---|
+| 前端 | HTML、CSS、JavaScript | 原生撰寫，不使用前端框架 |
+| | Bootstrap 5.2.3、Start Bootstrap SB Admin 7.0.7 | 導覽列、側欄與基本元件 |
+| | Canvas 2D | 粒子背景動畫 |
+| | IntersectionObserver、matchMedia、localStorage、`<dialog>` | 畫面外暫停動畫、減少動態效果、記住配色與背景選擇、圖片檢視視窗 |
+| 後端 | Cloudflare Workers（JavaScript） | 訪客計數 API：`POST /hit` 計數、`GET /stats` 讀取 |
+| 資料庫 | Cloudflare D1（SQLite） | `daily_visits` 資料表，每天一列記錄造訪人次 |
+| 基礎設施 | GitHub Pages | 靜態網站託管，推送到 `main` 後自動部署 |
+| | Cloudflare | 執行訪客計數 Worker |
+| | Wrangler 4.158.0 | 部署 Worker 的命令列工具 |
+| | GoatCounter | 流量統計 |
+| | Git、GitHub | 版本控制 |
+
+<br>
+
 ## 使用的外部資源
 
 ### 網站架設與服務
