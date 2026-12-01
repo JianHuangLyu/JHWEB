@@ -40,8 +40,8 @@
 
 | 資源 | 版本 | 授權 | 用途 |
 |---|---|---|---|
-| [Start Bootstrap - SB Admin](https://startbootstrap.com/template/sb-admin) | 7.0.7 | MIT | 版面基礎：上方導覽列與側欄 |
-| [Bootstrap](https://getbootstrap.com/) | 5.2.3 | MIT | 隨模板打包在 `css/styles.css` |
+| Start Bootstrap - SB Admin | 7.0.7 | MIT | 版面基礎：上方導覽列與側欄 |
+| Bootstrap | 5.2.3 | MIT | 隨模板打包在 `css/styles.css` |
 
 <br>
 
