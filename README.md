@@ -61,16 +61,26 @@ GitHub、LinkedIn、HackMD 與 YouTube 的標誌是各公司的商標，這裡�
 ## 專案結構
 
 ```text
-index.html           首頁
-404.html             找不到頁面時顯示
-image-viewer.html    專案圖片的大圖檢視頁
-css/styles.css       SB Admin 模板（含 Bootstrap）
-css/portfolio.css    網站自己的樣式
-js/scripts.js        導覽、配色與背景切換、格言打字、文字對齊、訪客人數
-js/particles.js      粒子背景
-js/image-viewer.js   圖片檢視器
-assets/img/          大頭照、專案圖片與圖示
-visitor-counter/     Cloudflare Worker 訪客計數器
+JHWEB/
+├── index.html            首頁
+├── 404.html              找不到頁面時顯示
+├── image-viewer.html     專案圖片的大圖檢視頁
+├── README.md             本說明文件
+├── css/
+│   ├── styles.css        SB Admin 模板（含 Bootstrap）
+│   └── portfolio.css     網站自己的樣式
+├── js/
+│   ├── scripts.js        導覽、配色與背景切換、格言打字、文字對齊、訪客人數
+│   ├── particles.js      粒子背景
+│   └── image-viewer.js   圖片檢視器
+├── assets/img/
+│   ├── portrait.jpg      大頭照
+│   ├── icons/            按鈕與連結的圖示
+│   └── projects/         專案架構圖與實驗結果圖
+└── visitor-counter/      Cloudflare Worker 訪客計數器
+    ├── src/index.js      計數 API
+    ├── schema.sql        D1 資料表
+    └── wrangler.toml     部署設定
 ```
 
 ## 更新與部署
