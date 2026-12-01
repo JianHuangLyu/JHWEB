@@ -1,6 +1,6 @@
 # 網站簡介
 
-網站本身是純靜態頁面，放在 GitHub Pages 上；頁尾的訪客人數由另外部署的 Cloudflare Worker 提供。
+網站本身是純靜態頁面，放在 GitHub Pages 上；頁尾的訪客人數由另外部署的 Cloudflare Worker 提供
 
 <br>
 
@@ -36,6 +36,8 @@
 - 訪客計數器只記錄每天的總人次，不儲存 IP、cookie 或任何能辨識訪客的資料。只有從本網站送出、看起來不像機器人的請求才會計數。
 - 同一個瀏覽器一天只算一次。瀏覽器的 localStorage 只會記下「今天已經算過」的日期。
 - GoatCounter 不使用 cookie，也不追蹤個別訪客。
+
+<br>
 
 ## 專案結構
 
