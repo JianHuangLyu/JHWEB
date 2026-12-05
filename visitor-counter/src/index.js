@@ -3,7 +3,9 @@
 // 只記每天的總數，不存 IP、cookie 或任何能辨識訪客的資料。
 
 const SITE_ORIGIN = 'https://jianhuanglyu.github.io';
-const BOT_AGENT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|python|curl|wget/i;
+// Google 的檢測工具（Rich Results Test、Schema.org 驗證、Search Console 即時測試）會實際執行網頁，
+// User-Agent 是 Google-InspectionTool、Google-Structured-Data-Testing-Tool 這類名稱，不含 bot，要另外排除
+const BOT_AGENT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|python|curl|wget|google-|googleother|inspectiontool|testing-tool|validator/i;
 
 const HEADERS = {
     'Access-Control-Allow-Origin': '*',
