@@ -17,7 +17,7 @@
     <meta property="og:locale" content="zh_TW">
     <title>呂建篁 Jian-Huang Lyu｜個人作品集</title>
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/portfolio.css?v=49a181ad779d">
+    <link rel="stylesheet" href="css/portfolio.css?v=71bd7de8e1a9">
     <link rel="canonical" href="https://jianhuanglyu.github.io/JHWEB/">
     <script src="js/scripts.js?v=e1dbc14ba350" defer></script>
     <script src="js/image-viewer.js?v=9336eaff604a" defer></script>
@@ -617,6 +617,30 @@
                                                 <p><strong>完成四個獨立資料集與綜合資料集的驗證，並以攝影機即時展示系統。專題榮獲系上多媒體與雲端網路應用組第三名</strong></p>
                                                 <p>模型在 CASME 評測準確率為 80.05%，綜合資料集為 72.33%，與 FeatRef 方法對照的三組資料集上，本研究準確率均高出約 1–&#8288;5&nbsp;個百分點。</p>
                                                 <p>消融實驗中，移除光流與 Inception&nbsp;block 後，準確率由 72.74% 降至 48.62%，表示動態特徵網路分支之影響力最顯著</p>
+                                            </div>
+                                        </li>
+                                        <li class="star-limitation">
+                                            <span class="star-letter" aria-hidden="true">5</span>
+                                            <div>
+                                                <h5>限制</h5>
+                                                <ul class="star-points" role="list">
+                                                    <li>
+                                                        <p>在 attention 計算量會增加，不利於特定裝置上的部署</p>
+                                                        <p class="star-solution"><strong>解決方案：</strong>使用 efficient attention 及模型壓縮方法處理</p>
+                                                    </li>
+                                                    <li>
+                                                        <p>微表情捕捉不易且資料較為稀少，有類別不平衡的問題</p>
+                                                        <p class="star-solution"><strong>解決方案：</strong>在注意力計算權重上進行調整及資料前處理進行 augmentation</p>
+                                                    </li>
+                                                    <li>
+                                                        <p>資料集容易有雜訊問題（例如：假影、亮度問題）而影響辨識</p>
+                                                        <p class="star-solution"><strong>解決方案：</strong>資料前處理環節可考慮使用 Filter 或針對光源處理</p>
+                                                    </li>
+                                                    <li>
+                                                        <p>受試者會因為不同種族、年紀而呈現不同面貌而使得辨識上遇到泛化瓶頸</p>
+                                                        <p class="star-solution"><strong>解決方案：</strong>增加訓練資料的多樣性</p>
+                                                    </li>
+                                                </ul>
                                             </div>
                                         </li>
                                     </ul>

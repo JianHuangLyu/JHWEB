@@ -1228,14 +1228,14 @@ span.link-icon {
   list-style: none;
 }
 
-.star-list li {
+.star-list > li {
   display: grid;
   grid-template-columns: 1.7rem minmax(0, 1fr);
   align-items: start;
   gap: 0.65rem;
 }
 
-.star-list li + li {
+.star-list > li + li {
   padding-top: 0.8rem;
   border-top: 1px solid var(--line);
 }
@@ -1280,6 +1280,19 @@ span.link-icon {
 
 .star-list p + p {
   margin-top: 0.35rem;
+}
+
+/* 重點裡的條列（如「限制」）：每項是問題，下一行是解決方案 */
+.star-points {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.15rem;
+  margin: 0;
+  list-style: disc;
+}
+
+.star-points .star-solution {
+  margin-top: 0.15rem;
 }
 
 .portfolio [hidden] {
