@@ -540,9 +540,9 @@ main.portfolio-shell {
   margin-bottom: 0.75rem;
 }
 
-/* 標籤略縮小，讓六個標籤在常見的桌機寬度排成一列 */
+/* 六個標籤在常見的桌機寬度（1024px 以上）排成一列 */
 .tag-list.hero-traits {
-  gap: 0.28rem;
+  gap: 0.45rem;
   margin-bottom: 1.1rem;
 }
 
@@ -1207,10 +1207,11 @@ span.link-icon {
 /* 個人特色標籤用實心灰底凸顯（霧藍配色下為淡藍灰），有無背景動畫都一樣 */
 .portfolio .hero-traits.tag-list li,
 .portfolio:has(> .site-background:not([hidden])) .hero-traits.tag-list li {
-  padding: 0.15rem 0.36rem;
-  border-color: transparent;
+  /* 不用外框，省下的寬度留給字級與間距；上下各補 1px 維持原本高度 */
+  padding: calc(0.15rem + 1px) 0.3rem;
+  border-width: 0;
   background-color: var(--tint);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
 }
 
 .project-notes h4 {
