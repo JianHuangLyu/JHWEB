@@ -535,6 +535,15 @@ main.portfolio-shell {
   margin-bottom: 1.55rem;
 }
 
+/* 個人特色標籤：緊接在名字下方，與學歷之間留一點距離 */
+.hero h1:has(+ .hero-traits) {
+  margin-bottom: 0.75rem;
+}
+
+.tag-list.hero-traits {
+  margin-bottom: 1.1rem;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
