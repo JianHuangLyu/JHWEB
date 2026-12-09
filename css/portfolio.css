@@ -595,8 +595,9 @@ main.portfolio-shell > .portfolio-section:first-child {
   background-color: var(--panel-surface);
 }
 
+/* Projects 外框用淺灰底，讓裡面的白色專案卡片浮出來，粒子線條也不會整片透出 */
 .portfolio:has(> .site-background:not([hidden])) .projects-section {
-  background-color: color-mix(in srgb, var(--wash) 12%, transparent);
+  background-color: var(--panel-wash);
 }
 
 .portfolio .card-body {
@@ -1406,25 +1407,6 @@ span.link-icon {
 
   .portfolio #layoutSidenav:not(:has(#layoutSidenav_nav .nav-link[href]:not([hidden]))) #layoutSidenav_content {
     margin-left: 0;
-  }
-
-  /* 寬螢幕讓 Education 與 Activities 並排，其餘區塊仍佔滿整列 */
-  main.portfolio-shell {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.45rem;
-  }
-
-  main.portfolio-shell > * {
-    grid-column: 1 / -1;
-  }
-
-  main.portfolio-shell > :is(#education, #activities) {
-    grid-column: auto;
-  }
-
-  :is(#education, #activities) > .resume-card {
-    height: 100%;
   }
 }
 
