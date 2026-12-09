@@ -17,7 +17,7 @@
     <meta property="og:locale" content="zh_TW">
     <title>呂建篁 Jian-Huang Lyu｜個人作品集</title>
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/portfolio.css?v=71bd7de8e1a9">
+    <link rel="stylesheet" href="css/portfolio.css?v=3f938a7d386a">
     <link rel="canonical" href="https://jianhuanglyu.github.io/JHWEB/">
     <script src="js/scripts.js?v=e1dbc14ba350" defer></script>
     <script src="js/image-viewer.js?v=9336eaff604a" defer></script>
@@ -397,6 +397,23 @@
                                             <div>
                                                 <h5>成果</h5>
                                                 <p>YOLO11m 於 RefPath 資料集的定位評估指標取得 Recall&nbsp;81.7%、mAP50&nbsp;86.6%、mAP50–&#8288;95&nbsp;72.6%、F1-&#8288;Score&nbsp;0.792。地端 Mistral&nbsp;Small&nbsp;3.1 的 Prompt 實驗，JSON&nbsp;Schema 違規由 12,006&nbsp;件降至 95&nbsp;件，且 Schema&nbsp;Validity 由 10.83% 提升至 99.29%。<strong>系統能於 5&nbsp;分鐘內完成單張 RoI 影像推論</strong></p>
+                                            </div>
+                                        </li>
+                                        <li class="star-limitation">
+                                            <span class="star-letter" aria-hidden="true">5</span>
+                                            <div>
+                                                <h5>限制</h5>
+                                                <p>基於開發流程時間成本上的考量，假設不微調 VLM 的情況下，仍可能有以下問題：</p>
+                                                <ul class="star-points" role="list">
+                                                    <li>
+                                                        <p>Teacher、Student VLM 輸出可能有幻覺及所使用 Skill 皆需專業人員驗證</p>
+                                                        <p class="star-solution"><strong>解決方案：</strong>導入 RAG 減輕幻覺並進行專家驗證 Skill 與 VLM 輸出正確性</p>
+                                                    </li>
+                                                    <li>
+                                                        <p>龐大參數量的模型部署於伺服器端，然佔據一定程度的空間和儲存體</p>
+                                                        <p class="star-solution"><strong>解決方案：</strong>朝向輕量化易部署且具備強理解力和推理能力的模型作為 student model 進行訓練和部署</p>
+                                                    </li>
+                                                </ul>
                                             </div>
                                         </li>
                                     </ul>

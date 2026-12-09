@@ -1295,6 +1295,10 @@ span.link-icon {
   margin-top: 0.15rem;
 }
 
+.star-list p + .star-points {
+  margin-top: 0.45rem;
+}
+
 .portfolio [hidden] {
   display: none !important;
 }
