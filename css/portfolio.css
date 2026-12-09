@@ -1282,20 +1282,18 @@ span.link-icon {
   margin-top: 0.35rem;
 }
 
-/* 重點裡的條列（如「限制」）：每組問題與解決方案放在淡色框裡，組與組之間清楚分開 */
+/* 重點裡的條列（如「限制」）：每組問題與解決方案之間用一條細線分開，像 Markdown 的 --- */
 .star-points {
   display: grid;
-  gap: 0.6rem;
-  padding: 0;
+  padding-left: 1.15rem;
   margin: 0;
-  list-style: none;
+  list-style: disc;
 }
 
-.star-points > li {
-  padding: 0.65rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 0.6rem;
-  background: color-mix(in srgb, var(--wash) 55%, transparent);
+.star-points > li + li {
+  padding-top: 0.7rem;
+  margin-top: 0.7rem;
+  border-top: 1px solid var(--line);
 }
 
 .star-points .star-solution {
