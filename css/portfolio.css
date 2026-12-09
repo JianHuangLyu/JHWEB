@@ -700,7 +700,8 @@ main.portfolio-shell > .portfolio-section:first-child {
   margin-top: 1.5rem;
 }
 
-.project-pathology .project-meta {
+/* 有分類表格的 Tech Stack 佔滿整列，External Links 排在下方 */
+.project-meta:has(.project-stack-grid) {
   grid-template-columns: minmax(0, 1fr);
 }
 
