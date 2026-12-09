@@ -819,6 +819,13 @@ span.link-icon {
   border-radius: 0.7rem 0.7rem 0 0;
 }
 
+/* 直式圖片（如獎狀）限制寬度並置中，避免在單欄版面撐得比一個畫面還高 */
+.project-media--portrait img {
+  width: min(100% - 1.5rem, 20rem);
+  margin: 0.75rem auto 0;
+  border-radius: 0.35rem;
+}
+
 .project-media figcaption {
   display: flex;
   flex-wrap: wrap;
