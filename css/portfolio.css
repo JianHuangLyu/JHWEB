@@ -1282,21 +1282,36 @@ span.link-icon {
   margin-top: 0.35rem;
 }
 
-/* 重點裡的條列（如「限制」）：每項是問題，下一行是解決方案 */
+/* 重點裡的條列（如「限制」）：每組問題與解決方案放在淡色框裡，組與組之間清楚分開 */
 .star-points {
   display: grid;
   gap: 0.6rem;
-  padding-left: 1.15rem;
+  padding: 0;
   margin: 0;
-  list-style: disc;
+  list-style: none;
+}
+
+.star-points > li {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--wash) 55%, transparent);
 }
 
 .star-points .star-solution {
-  margin-top: 0.15rem;
+  margin-top: 0.25rem;
 }
 
 .star-list p + .star-points {
-  margin-top: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+/* 「限制」在手機上也左右對齊；用瀏覽器預設的對齊方式，只在中文字之間與英文詞之間加空，英文單字不會被拆開 */
+@media (max-width: 575.98px) {
+  .star-limitation p.is-justified {
+    text-align: justify;
+    text-justify: auto;
+  }
 }
 
 .portfolio [hidden] {
