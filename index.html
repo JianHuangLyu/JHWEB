@@ -532,6 +532,27 @@
                                                 <p><strong>在 Xavier&nbsp;GPU 上處理 512&nbsp;×&nbsp;512 影像，推論時間由 0.3307&nbsp;秒降至 0.1295&nbsp;秒</strong>，加速 2.55&nbsp;倍，攝影機展示達 7.72&nbsp;FPS。<strong>TensorRT&nbsp;Engine 從 FP32 的 47.83&nbsp;MB 縮小至 INT8 的 9.72&nbsp;MB</strong></p>
                                             </div>
                                         </li>
+                                        <li class="star-limitation">
+                                            <span class="star-letter" aria-hidden="true">5</span>
+                                            <div>
+                                                <h5>限制</h5>
+                                                <p>本專案開發時程到發表僅兩週時間，基於時間成本上考量所提出的方法仍可能具備以下問題：</p>
+                                                <ul class="star-points" role="list">
+                                                    <li>
+                                                        <p>原始論文的 Model 過於簡化，很可能在原始影像的更細緻的細節紋理上沒有被有效處理而導致後續風格融合遇到瓶頸</p>
+                                                        <p class="star-solution"><strong>解決方案：</strong>使用較複雜的架構且符合捕捉細節的網路</p>
+                                                    </li>
+                                                    <li>
+                                                        <p>基於部署面及現有的算力資源而不考量精確度問題所做的 PTQ 量化，可能會影響精度</p>
+                                                        <p class="star-solution"><strong>解決方案：</strong>採取折衷方案在部署面和精度做權衡（例如 FP32 到 INT8 調整成 FP32 到 FP16）</p>
+                                                    </li>
+                                                    <li>
+                                                        <p>於 Xavier 部署模型仍可能在模型推論遇到短暫延遲</p>
+                                                        <p class="star-solution"><strong>解決方案：</strong>未來或許可能朝向硬體加速去改善此問題</p>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </li>
                                     </ul>
                                 </div>
                             </div>
