@@ -1195,6 +1195,13 @@ span.link-icon {
   background-color: var(--inset-surface);
 }
 
+/* 個人特色標籤用實心灰底凸顯（霧藍配色下為淡藍灰），有無背景動畫都一樣 */
+.portfolio .hero-traits.tag-list li,
+.portfolio:has(> .site-background:not([hidden])) .hero-traits.tag-list li {
+  border-color: transparent;
+  background-color: var(--tint);
+}
+
 .project-notes h4 {
   margin: 0 0 0.9rem;
   font-size: 1.2rem;
