@@ -1300,8 +1300,10 @@ span.link-icon {
   margin-top: 0.25rem;
 }
 
+/* 「限制」開頭的說明句與條列之間空一行（1lh＝一行高；不支援 lh 的瀏覽器用 1.6rem） */
 .star-list p + .star-points {
-  margin-top: 0.55rem;
+  margin-top: 1.6rem;
+  margin-top: 1lh;
 }
 
 /* 「限制」在手機上也左右對齊；用瀏覽器預設的對齊方式，只在中文字之間與英文詞之間加空，英文單字不會被拆開 */
